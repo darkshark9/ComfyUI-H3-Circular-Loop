@@ -22,7 +22,7 @@
    "outputs": [],
    "properties": {},
    "widgets_values": [
-    "## Circular loop from text\n\nOne render that is already a loop: no crossfade and no second pass. The last frame runs straight into the first.\n\n**Needs** [ComfyUI-H3-Circular-Loop](https://github.com/darkshark9/ComfyUI-H3-Circular-Loop) in `ComfyUI/custom_nodes`. If two nodes are red, it is missing or ComfyUI has not been restarted since.\n\n### To use it\n1. Write the prompt.\n2. Set **width** and **height** (steps of 32) and **length**.\n3. Queue it. To repeat the loop inside one file, raise **plays** on Loop Decode.\n\n### Length\nThe loop is 5 frames shorter than **length**.\n\n| Length | Loop | Seconds |\n|---|---|---|\n| 90 | 85 frames | 3.5 |\n| 124 | 119 frames | 5.0 |\n| 175 | 170 frames | 7.1 |\n| 243 | 238 frames | 9.9 |\n| 294 | 289 frames | 12.0 |\n| 362 | 357 frames | 14.9 |\n\n### Writing the prompt\nA loop has no beginning and no end, so describe motion that is **already going on and keeps one steady pace**. Leave out starts, arrivals, countdowns, \"then\" and \"finally\". Keep one continuous shot. The camera has to come round too: locked off, a gentle sway or a full orbit, not a push-in or a one-way pan.\n\n### Leave these alone\n- **method** stays on *circular*.\n- Both outputs of **MiniMax H3 Loop Time** go to the sampler side, and the result goes through **MiniMax H3 Loop Decode**, not the ordinary VAE decode.\n"
+    "## Circular loop T2V (text to video)\n\nOne render that is already a loop: no crossfade and no second pass. The last frame runs straight into the first.\n\n**Needs** [ComfyUI-H3-Circular-Loop](https://github.com/darkshark9/ComfyUI-H3-Circular-Loop) in `ComfyUI/custom_nodes`. If two nodes are red, it is missing or ComfyUI has not been restarted since.\n\n### To use it\n1. Write the prompt.\n2. Set **width** and **height** (steps of 32) and **length**.\n3. Queue it. To repeat the loop inside one file, raise **plays** on Loop Decode.\n\n### Length\nThe loop is 5 frames shorter than **length**.\n\n| Length | Loop | Seconds |\n|---|---|---|\n| 90 | 85 frames | 3.5 |\n| 124 | 119 frames | 5.0 |\n| 175 | 170 frames | 7.1 |\n| 243 | 238 frames | 9.9 |\n| 294 | 289 frames | 12.0 |\n| 362 | 357 frames | 14.9 |\n\n### Writing the prompt\nA loop has no beginning and no end, so describe motion that is **already going on and keeps one steady pace**. Leave out starts, arrivals, countdowns, \"then\" and \"finally\". Keep one continuous shot. The camera has to come round too: locked off, a gentle sway or a full orbit, not a push-in or a one-way pan.\n\n### Leave these alone\n- **method** stays on *circular*.\n- Both outputs of **MiniMax H3 Loop Time** go to the sampler side, and the result goes through **MiniMax H3 Loop Decode**, not the ordinary VAE decode.\n"
    ],
    "title": "Read me"
   },
@@ -739,7 +739,7 @@
     "cnr_id": "comfy-core"
    },
    "widgets_values": [
-    "loops/h3_circular_text",
+    "loops/h3_circular_t2v",
     "auto",
     "auto"
    ]

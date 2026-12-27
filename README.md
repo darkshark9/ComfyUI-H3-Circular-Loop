@@ -1,6 +1,6 @@
 # Circular loops for MiniMax H3
 
-Two ComfyUI nodes that make a video which is **already a loop**. Time runs in a ring, so the last frame leads straight into the first, picture and sound. It takes one render: no crossfade, no second pass, no training and no extra steps.
+Two ComfyUI nodes that make a video which is **already a loop**, picture and sound. Time runs in a circle, so the last frame leads straight into the first. It takes one render: no crossfade, no second pass, no training and no extra steps.
 
 | | Stock H3 | Circular time |
 |---|---|---|
@@ -9,9 +9,15 @@ Two ComfyUI nodes that make a video which is **already a loop**. Time runs in a 
 
 Same prompt, same seed. Watch for the jump about every 5 seconds on the left. (The scenes look different because changing time changes the whole picture, even with the same seed.)
 
-**[How it works, with pictures and measurements](docs/how-it-works.md)**
+## How it works
 
-The short version: H3 tells time with 16 "clock hands" that turn at different speeds. These nodes adjust each speed slightly so that every hand makes a whole number of turns per loop. The end then lands exactly where the start was, and the model treats the last and first frames as ordinary neighbours.
+H3 gives every frame a timestamp, made of 16 "clock hands" that turn at different speeds. In a normal clip, the hands end up somewhere other than where they started, so to the model the end and the start are different times.
+
+These nodes adjust each hand's speed slightly, so that all of them make a whole number of turns per loop. The end then has the same time as the start, and the model treats the last and first frames as ordinary neighbours.
+
+**The sound loops as well.** H3 makes it on the same clock as the picture, so it goes round with it and stays in sync. Hear a drum loop [without](docs/video/drum-stock-3-laps.mp4) and [with](docs/video/drum-circular-3-laps.mp4) circular time, three laps each.
+
+**[The full explanation, step by step, with measurements](docs/how-it-works.md)**
 
 ## Install
 
@@ -29,9 +35,9 @@ Drag one from [`example_workflows`](example_workflows) onto ComfyUI, or find the
 
 | Workflow | Starts from | Model |
 |---|---|---|
-| [`circular_loop_from_text.json`](example_workflows/circular_loop_from_text.json) | A prompt | fl2va |
-| [`circular_loop_from_picture.json`](example_workflows/circular_loop_from_picture.json) | A picture that becomes one frame of the loop | fl2va |
-| [`circular_loop_with_references.json`](example_workflows/circular_loop_with_references.json) | Pictures, a clip or a sound that guide the loop without being frames of it | ref2va |
+| **T2V** (text to video): [`h3_circular_loop_t2v.json`](example_workflows/h3_circular_loop_t2v.json) | A prompt | fl2va |
+| **I2V** (image to video): [`h3_circular_loop_i2v.json`](example_workflows/h3_circular_loop_i2v.json) | A picture that becomes one frame of the loop | fl2va |
+| **Ref2V** (reference to video): [`h3_circular_loop_ref2v.json`](example_workflows/h3_circular_loop_ref2v.json) | Pictures, a clip or a sound that guide the loop without being frames of it | ref2va |
 
 To add it to your own H3 workflow:
 
@@ -45,8 +51,8 @@ All from [Comfy-Org/MiniMax-H3](https://huggingface.co/Comfy-Org/MiniMax-H3), wh
 
 | Folder in `ComfyUI/models` | File | Size |
 |---|---|---|
-| `diffusion_models` | [minimax_h3_fl2va_pruned_int8_convrot.safetensors](https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/diffusion_models/minimax_h3_fl2va_pruned_int8_convrot.safetensors) (text, picture) | 21.0 GB |
-| `diffusion_models` | [minimax_h3_ref2va_pruned_int8_convrot.safetensors](https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/diffusion_models/minimax_h3_ref2va_pruned_int8_convrot.safetensors) (references) | 21.0 GB |
+| `diffusion_models` | [minimax_h3_fl2va_pruned_int8_convrot.safetensors](https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/diffusion_models/minimax_h3_fl2va_pruned_int8_convrot.safetensors) (T2V, I2V) | 21.0 GB |
+| `diffusion_models` | [minimax_h3_ref2va_pruned_int8_convrot.safetensors](https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/diffusion_models/minimax_h3_ref2va_pruned_int8_convrot.safetensors) (Ref2V) | 21.0 GB |
 | `text_encoders` | [qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors](https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/text_encoders/qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors) | 15.7 GB |
 | `vae` | [minimax_h3_video_vae_fp16.safetensors](https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/vae/minimax_h3_video_vae_fp16.safetensors) | 5.2 GB |
 | `vae` | [minimax_h3_audio_vae_fp32.safetensors](https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/vae/minimax_h3_audio_vae_fp32.safetensors) | 0.6 GB |
@@ -55,7 +61,8 @@ All from [Comfy-Org/MiniMax-H3](https://huggingface.co/Comfy-Org/MiniMax-H3), wh
 
 - **Prompt:** describe motion that is already going on and keeps one steady pace. Starts, arrivals, countdowns, cuts and push-ins fight the loop. A locked camera, a gentle sway, a full orbit or a steady tracking shot all work.
 - **Length:** the loop is 5 frames shorter than the *length* you set. Use 124 for 5 seconds, 175 for 7, 243 for 10 or 362 for 15. The shortest loop is 51 frames.
-- **Repeats:** *plays* on Loop Decode repeats the loop inside one file.
+- **Sound:** steady sounds loop best. A beat may need a few seeds, and speech can start mid-sentence. [What to expect from different sounds](docs/how-it-works.md#what-happens-to-the-sound).
+- **Repeats:** *plays* on Loop Decode repeats the loop inside one file, with no gap in the sound between laps.
 - **Opening pictures:** use *er_sde* as the sampler. *res_multistep* gave a bright flash at the join on one community build (Singularity); in a single test the standard model did not flash with either.
 - **References:** *in step* follows a reference clip's movement moment by moment, and *free* borrows only its look or voice. With a clip and a picture together, the clip tends to win.
 - **Method:** leave it on *circular*. *layer shift* is [an experiment that works less well](docs/how-it-works.md#the-other-method-layer-shift).
