@@ -100,7 +100,7 @@ This table compares the change in sound at the join with an ordinary change from
 
 ### A beat and a voice, tested
 
-These two sounds are harder than rain, because you notice at once if a beat stumbles or a word is cut. Each was rendered with two seeds, in a 5-second loop.
+These two sounds are harder than rain, because you notice at once if a beat stumbles or a word is cut. Each was rendered as a 5-second loop with two seeds, and the drum once with stock H3 for comparison.
 
 **A drum.** The prompt asked for one steady tempo.
 
