@@ -78,7 +78,7 @@ The same prompt and seed, rendered with stock H3 and with circular time. The num
 | A knitted fox walking | 4.9× | 1.1× |
 | A tin carousel turning | 2.8× | 1.0× |
 
-These are three scenes at 480x864, one seed each: enough to see the effect, not a benchmark. Render times were about the same, at roughly a minute each on an RTX 5090. You can measure your own loops with [`tests/measure_join.py`](../tests/measure_join.py).
+These are three scenes at 480x864, one seed each: enough to see the effect, not a benchmark. Render times were about the same, at roughly a minute each on an RTX 5090. At the workflows' full size of 768x1344, the boat with circular time measured 1.1× and took just under 3 minutes. You can measure your own loops with [`tests/measure_join.py`](../tests/measure_join.py).
 
 The numbers say nothing about whether the motion looks good. That still depends on the prompt.
 
