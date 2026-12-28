@@ -21,6 +21,7 @@ All of these were made with the *circular* method. Each one is a single lap of 1
 <img src="docs/loops/breaststroke.avif" width="32%" alt="Breaststroke in an indoor pool, a looping video" title="Breaststroke in an indoor pool">
 <img src="docs/loops/ravioli-stamping.avif" width="32%" alt="Ravioli stamping above the clouds, a looping video" title="Ravioli stamping above the clouds">
 <img src="docs/loops/kitten-sandal.avif" width="32%" alt="Kitten swatting a gold sandal, a looping video" title="Kitten swatting a gold sandal">
+<img src="docs/loops/prancing-greyhound.avif" width="32%" alt="Prancing Italian greyhound, a looping video" title="Prancing Italian greyhound">
 </p>
 
 Some were made with the original H3 and some with community versions of it (Singularity and PRISM DMAD), in 8 to 20 steps. All but one were then upscaled. They are shown smaller here, and without their sound.
