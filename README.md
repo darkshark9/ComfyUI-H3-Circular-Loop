@@ -1,6 +1,6 @@
 # Circular loops for MiniMax H3
 
-Two ComfyUI nodes that make a video's timeline into a looped circle instead of a linear timeline. One encoder, one decoder. They set the rotary position encoder (RoPE) clocks to make a full round trip loop across the duration of your clip, and then shift the layers at each step so that no particular frame ever gets set as a "first" or "last" frame. This essentially makes the model only care about the neighboring frame's motion, resulting in a perfect loop where the seam is just as smooth as moving from one frame to the next.
+Two ComfyUI nodes that make a video's timeline into a looped circle instead of a linear timeline. One encoder, one decoder. They set the rotary position encoder (RoPE) clocks to make a full round trip loop across the duration of your clip, and then turn that circle to a new position at each step, so that no particular frame ever gets set as a "first" or "last" frame. This essentially makes the model only care about the neighboring frame's motion, resulting in a perfect loop where the seam is just as smooth as moving from one frame to the next.
 
 ## Side by side
 
