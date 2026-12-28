@@ -7,7 +7,7 @@
 Video models make clips with a beginning and an end, so a clip played on repeat jumps every time it restarts. This report describes *circular time*, a change to how the MiniMax H3 model reads time. The angles that tell the model where each frame belongs are adjusted so that they repeat after exactly one loop. The last frame and the first are then neighbours in every layer and at every step, and the model joins them as it joins any other two. The method needs no training, no extra steps and no second pass, and it covers picture and sound together. A test on the model's own code shows that the result has no first frame at all, to within rounding error. Real clips are compared with stock H3 and with the common trick of using one picture as both first and last frame.
 
 > [!IMPORTANT]
-> **Work in progress.** The renders for this study are still running. Everything marked ⏳ is waiting for one. Every number shown has been measured, but averages can still move until all the seeds are in.
+> **Work in progress.** The renders for this study are still running. Everything marked ⏳ is waiting for one. Every number shown has been measured.
 
 > [!TIP]
 > **Two ways to read this.** Each section opens with a blue box, *In plain words*, that needs no background. Read only the boxes and you get the whole story. The text between them has the mathematics, the measurements and the limits.
@@ -125,7 +125,7 @@ H3 lines up a timed reference with the video by position: moment $t$ of the refe
 
 **Scenes.** Ten scenes were chosen to be different kinds of hard: walking and cycling past scenery, machinery, water, fire, a full camera orbit, hands at work, a drummer. An eleventh, a ball rolling off a table, was chosen because it *should* fail ([7](#7-limits)).
 
-**No picking.** Prompts were tuned with one throwaway seed and then frozen. The study uses seeds 1, 2 and 3 for every scene, and no clip is replaced or left out.
+**No picking.** Prompts were tuned with one throwaway seed and then frozen. Every scene is then rendered with seed 1, and no clip is replaced or left out.
 
 **Settings.** The stock H3 model with no finetune and no LoRAs, 30 sampling steps, 119-frame loops (stock clips have 124 frames). The comparison clips are 864x480 or 480x864, and the examples in [5.5](#55-examples) are 1344x768 or 768x1344. Section [9](#9-reproducing-this) has the full list.
 
@@ -168,14 +168,14 @@ This proves that the *mechanism* has no seam. It says nothing about how good a r
 **Figure 5.** One column of the picture, drawn side by side over three laps, so that left to right is time. The arrows mark the joins.
 
 > [!IMPORTANT]
-> ⏳ **Rendering.** 4 of the 30 pairs are measured. The chart and the missing rows follow.
+> ⏳ **Rendering.** 4 of the 10 scenes are measured. The chart and the missing rows follow.
 
 | Scene | Jump: stock | Jump: circular | Rank: stock | Rank: circular | Hitch: stock | Hitch: circular | Sound: stock | Sound: circular |
 |---|---|---|---|---|---|---|---|---|
-| Knitted fox (1 of 3 seeds) | 4.9× | 1.1× | 100% | 93% | 18.9× | 1.3× | 1.4× | 0.8× |
-| Clockwork (1 of 3 seeds) | 2.0× | 1.1× | 100% | 79% | 3.8× | 0.9× | 1.9× | 0.7× |
-| Waves (1 of 3 seeds) | 8.8× | 1.7× | 100% | 94% | 42.1× | 1.5× | 3.5× | 1.1× |
-| Train window (1 of 3 seeds) | 7.5× | 1.0× | 100% | 51% | 10.9× | 0.7× | 1.1× | 1.2× |
+| Knitted fox | 4.9× | 1.1× | 100% | 93% | 18.9× | 1.3× | 1.4× | 0.8× |
+| Clockwork | 2.0× | 1.1× | 100% | 79% | 3.8× | 0.9× | 1.9× | 0.7× |
+| Waves | 8.8× | 1.7× | 100% | 94% | 42.1× | 1.5× | 3.5× | 1.1× |
+| Train window | 7.5× | 1.0× | 100% | 51% | 10.9× | 0.7× | 1.1× | 1.2× |
 | Cyclist | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ |
 | Jellyfish | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ |
 | Lighthouse orbit | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ |
@@ -203,7 +203,7 @@ This proves that the *mechanism* has no seam. It says nothing about how good a r
 > **In plain words.** The method has several parts. Switching them off one at a time shows which ones earn their place.
 
 > [!IMPORTANT]
-> ⏳ **Rendering.** Ten scenes with one seed, for each of the versions below.
+> ⏳ **Rendering.** Ten scenes for each of the versions below.
 
 | Version | What is switched off | Jump | Hitch |
 |---|---|---|---|
@@ -282,6 +282,7 @@ The second is still a perfect loop, with the sentence running straight across th
 - **Endings have to be undone.** If something leaves the picture, it has to come back somehow. The rolling ball was rendered to show what that looks like. (⏳ *Example to follow.*)
 - **The model picks the rhythm.** Whatever repeats has to fit a whole number of times into the lap.
 - **A hidden join is not the same as good motion.** The measures here show that the join doesn't stand out. They can't tell whether a walk looks natural.
+- **One seed per scene.** The ten scenes show how the method does on very different material. They don't show how much one scene varies from seed to seed.
 - **One model.** Everything here is the stock H3 model. Finetunes should behave the same, since the method only changes how time is read, but they were not part of the study.
 
 **The other method in the node.** *Layer shift* leaves the clock hands alone. Instead, each group of the model's layers cuts the circle open at a different place, so that where one group sees a gap, the others see ordinary neighbours. In an early trial of five clips on an 8-step community build, all three that started from a picture had a visible jump at one of the cuts, at 3.7 to 7.1 times an ordinary step. Section [5.4](#54-taking-the-method-apart) tests it on the stock model.
@@ -303,7 +304,7 @@ What this report adds is putting these ideas together on H3's time axis, for pic
 | Sampling | 30 steps, *res_multistep*, *beta* schedule, sigma shift 12 (video) and 3 (audio). Clips with an opening picture use *er_sde* |
 | Length | 124, which gives stock clips of 124 frames and loops of 119, at 24 frames per second |
 | Sizes | 864x480 and 480x864 for the measurements, 1344x768 and 768x1344 for the examples |
-| Seeds | 1, 2 and 3 |
+| Seed | 1 |
 | Graphics card | One RTX 5090 |
 
 The [T2V workflow](../example_workflows/h3_circular_loop_t2v.json) is the same graph with circular time in place. Measure your own loops with [`tests/measure_join.py`](../tests/measure_join.py). It works on smaller copies of the frames than the study does, so its numbers differ slightly.
