@@ -4,15 +4,26 @@ Two ComfyUI nodes that make a video's timeline into a looped circle instead of a
 
 ## Loops made with it
 
-All of these were made with the *circular* method. Each one is a single lap of 7 to 12 seconds, playing on repeat.
+All of these were made with the *circular* method. Each one is a single lap of 10 to 12 seconds, playing on repeat.
 
-| <img src="docs/loops/cats.avif" width="270" alt="Endless grey cats, a looping video"><br>**Endless grey cats** | <img src="docs/loops/librarian.avif" width="270" alt="Librarian and her ladder, a looping video"><br>**Librarian and her ladder** | <img src="docs/loops/swimming-dog.avif" width="270" alt="Swimming Labrador, a looping video"><br>**Swimming Labrador** |
-|:---:|:---:|:---:|
-| <img src="docs/loops/pier-cyclist.avif" width="270" alt="Cyclist on a lamplit pier, a looping video"><br>**Cyclist on a lamplit pier** | <img src="docs/loops/steam-train.avif" width="270" alt="Steam train on the promenade, a looping video"><br>**Steam train on the promenade** | <img src="docs/loops/lemon-terrace.avif" width="270" alt="Lemon tree terrace, a looping video"><br>**Lemon tree terrace** |
-| <img src="docs/loops/chocolate.avif" width="270" alt="Endless chocolate pour, a looping video"><br>**Endless chocolate pour** | <img src="docs/loops/jellyfish.avif" width="270" alt="Moon jellyfish, a looping video"><br>**Moon jellyfish** | <img src="docs/loops/wave-bottle.avif" width="270" alt="Surfer in a wave bottle, a looping video"><br>**Surfer in a wave bottle** |
-| <img src="docs/loops/kestrel.avif" width="270" alt="Hovering kestrel, a looping video"><br>**Hovering kestrel** | <img src="docs/loops/paint-vortex.avif" width="270" alt="Paint vortex, a looping video"><br>**Paint vortex** | <img src="docs/loops/model-train.avif" width="270" alt="Model train on a ladder, a looping video"><br>**Model train on a ladder** |
+<p align="center">
+<img src="docs/loops/hummingbird.avif" width="32%" alt="Hummingbird at the window, a looping video" title="Hummingbird at the window">
+<img src="docs/loops/swimming-dog.avif" width="32%" alt="Swimming Labrador, a looping video" title="Swimming Labrador">
+<img src="docs/loops/hotel-hallway-bike.avif" width="32%" alt="Bike down a hotel hallway, a looping video" title="Bike down a hotel hallway">
+<img src="docs/loops/caramel.avif" width="32%" alt="Caramel pouring in loops, a looping video" title="Caramel pouring in loops">
+<img src="docs/loops/harbor-wall-spin.avif" width="32%" alt="Spin on the harbor wall, a looping video" title="Spin on the harbor wall">
+<img src="docs/loops/jellyfish.avif" width="32%" alt="Moon jellyfish, a looping video" title="Moon jellyfish">
+<img src="docs/loops/stone-window-waves.avif" width="32%" alt="Waves through a stone window, a looping video" title="Waves through a stone window">
+<img src="docs/loops/duck-bathtub.avif" width="32%" alt="Duck doing bathtub laps, a looping video" title="Duck doing bathtub laps">
+<img src="docs/loops/pool-edge-walk.avif" width="32%" alt="Walk along the pool edge, a looping video" title="Walk along the pool edge">
+<img src="docs/loops/cinnamon-bun.avif" width="32%" alt="Glaze pouring on a cinnamon bun, a looping video" title="Glaze pouring on a cinnamon bun">
+<img src="docs/loops/billowing-poncho.avif" width="32%" alt="Billowing poncho, a looping video" title="Billowing poncho">
+<img src="docs/loops/breaststroke.avif" width="32%" alt="Breaststroke in an indoor pool, a looping video" title="Breaststroke in an indoor pool">
+<img src="docs/loops/ravioli-stamping.avif" width="32%" alt="Ravioli stamping above the clouds, a looping video" title="Ravioli stamping above the clouds">
+<img src="docs/loops/kitten-sandal.avif" width="32%" alt="Kitten swatting a gold sandal, a looping video" title="Kitten swatting a gold sandal">
+</p>
 
-Some were made with the original H3 and some with community versions of it (Singularity and PRISM DMAD), in 6 to 20 steps, then upscaled. They are shown smaller here, and without their sound.
+Some were made with the original H3 and some with community versions of it (Singularity and PRISM DMAD), in 8 to 20 steps. All but one were then upscaled. They are shown smaller here, and without their sound.
 
 ## How it works
 
