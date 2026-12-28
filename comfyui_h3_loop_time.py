@@ -6,7 +6,7 @@
   darkshark's H3 Circular Time Decoder  (MiniMaxH3LoopDecode)
       the sampled latent -> frames and sound, decoded around the ring.
 
-The long version, with pictures and measurements, is docs/how-it-works.md:
+The long version, with pictures and measurements, is docs/whitepaper.md:
 https://github.com/darkshark9/ComfyUI-H3-Circular-Loop
 
 THE RING

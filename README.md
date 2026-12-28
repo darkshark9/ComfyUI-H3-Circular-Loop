@@ -17,7 +17,7 @@ These nodes adjust each hand's speed slightly, so that all of them make a whole 
 
 **The sound loops as well.** H3 makes it on the same clock as the picture, so it goes round with it and stays in sync. Hear a drum loop [without](docs/video/drum-stock-3-laps.mp4) and [with](docs/video/drum-circular-3-laps.mp4) circular time, three laps each.
 
-**[The full explanation, step by step, with measurements](docs/how-it-works.md)**
+**[Read the whitepaper](docs/whitepaper.md)**: how it works, in plain words and in full, with measurements. It is a work in progress. The renders for ten more example scenes are still running, and their places are marked.
 
 ## Install
 
@@ -64,11 +64,11 @@ All from [Comfy-Org/MiniMax-H3](https://huggingface.co/Comfy-Org/MiniMax-H3), wh
 
 - **Prompt:** describe motion that is already going on and keeps one steady pace. Starts, arrivals, countdowns, cuts and push-ins fight the loop. A locked camera, a gentle sway, a full orbit or a steady tracking shot all work.
 - **Length:** the loop is 5 frames shorter than the *length* you set. Use 124 for 5 seconds, 175 for 7, 243 for 10 or 362 for 15. The shortest loop is 51 frames.
-- **Sound:** steady sounds loop best. A beat may need a few seeds, and speech can start mid-sentence. [What to expect from different sounds](docs/how-it-works.md#what-happens-to-the-sound).
+- **Sound:** steady sounds loop best. A beat may need a few seeds, and speech can start mid-sentence. [What to expect from different sounds](docs/whitepaper.md#6-sound).
 - **Repeats:** *plays* on the Decoder repeats the loop inside one file, with no gap in the sound between laps.
 - **Opening pictures:** use *er_sde* as the sampler. *res_multistep* gave a bright flash at the join on one community build (Singularity); in a single test the standard model did not flash with either.
 - **References:** *in step* follows a reference clip's movement moment by moment, and *free* borrows only its look or voice. With a clip and a picture together, the clip tends to win.
-- **Method:** leave it on *circular*. *layer shift* is [an experiment that works less well](docs/how-it-works.md#the-other-method-layer-shift).
+- **Method:** leave it on *circular*. *layer shift* is [an experiment that works less well](docs/whitepaper.md#7-limits).
 
 ## If something goes wrong
 
@@ -95,6 +95,6 @@ python tests/measure_join.py your_loop.mp4
 
 ## Credits
 
-Built on ideas from [SpheRoPE](https://arxiv.org/abs/2606.32033), [Loopy](https://arxiv.org/abs/2608.23090) and [Mobius](https://arxiv.org/abs/2502.20307). [What came from where](docs/how-it-works.md#prior-work).
+Built on ideas from [SpheRoPE](https://arxiv.org/abs/2606.32033), [Loopy](https://arxiv.org/abs/2608.23090) and [Mobius](https://arxiv.org/abs/2502.20307). [What came from where](docs/whitepaper.md#8-related-work).
 
 [MIT licence](LICENSE) for the code in this repo.
