@@ -34,7 +34,7 @@ These nodes adjust each hand's speed slightly, so that all of them make a whole 
 
 **The sound loops as well.** H3 makes it on the same clock as the picture, so it goes round with it and stays in sync. Hear a drum loop [without](docs/video/drum-stock-3-laps.mp4) and [with](docs/video/drum-circular-3-laps.mp4) circular time, three laps each.
 
-**[Read the whitepaper](docs/whitepaper.md)**: how it works, in plain words and in full, with measurements.
+**[Read the whitepaper](docs/whitepaper.md)**: how it works, with measurements.
 
 ## Install
 
