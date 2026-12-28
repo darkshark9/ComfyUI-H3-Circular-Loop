@@ -161,14 +161,13 @@ This proves that the *mechanism* has no seam. It says nothing about how good a r
 ### 5.2 The join, in ten scenes
 
 > [!NOTE]
-> **In plain words.** Look at the jump. In stock H3 the join is a much bigger step than any other, and you see it as a cut. With circular time it should be a step like the rest.
+> **In plain words.** Look at the jump. In stock H3 the join is a much bigger step than any other, and you see it as a cut. With circular time it is a step like the rest.
 
 ![One column of pixels from the walking fox, laid side by side over three laps. Stock H3 shows a hard vertical cut at each join. With circular time the picture runs straight through.](images/slices.png)
 
 **Figure 5.** One column of the picture, drawn side by side over three laps, so that left to right is time. The arrows mark the joins.
 
-> [!IMPORTANT]
-> ⏳ **Rendering.** 6 of the 10 scenes are measured. The chart and the missing rows follow.
+**With stock H3, the join is the biggest step in the whole clip in all ten scenes. With circular time, it never is.** The average jump falls from 4.9× to 1.2×, and the average hitch from 18.1× to 1.1×. The waves are the weakest result: at 1.7×, the join is still larger than most of that clip's steps.
 
 | Scene | Jump: stock | Jump: circular | Rank: stock | Rank: circular | Hitch: stock | Hitch: circular | Sound: stock | Sound: circular |
 |---|---|---|---|---|---|---|---|---|
@@ -178,10 +177,10 @@ This proves that the *mechanism* has no seam. It says nothing about how good a r
 | Train window | 7.5× | 1.0× | 100% | 51% | 10.9× | 0.7× | 1.1× | 1.2× |
 | Cyclist | 4.8× | 1.0× | 100% | 73% | 36.1× | 0.9× | 1.0× | 1.0× |
 | Jellyfish | 8.2× | 1.3× | 100% | 80% | 45.0× | 1.0× | 15.6× | 0.7× |
-| Lighthouse orbit | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ |
-| Campfire | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ |
-| Potter's hands | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ |
-| Tin drummer | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ |
+| Lighthouse orbit | 5.1× | 0.9× | 100% | 35% | 15.3× | 1.2× | 14.0× | 0.8× |
+| Campfire | 1.7× | 1.2× | 100% | 93% | 2.0× | 1.0× | 5.0× | 0.9× |
+| Potter's hands | 3.8× | 1.3× | 100% | 86% | 4.7× | 1.4× | 2.7× | 1.3× |
+| Tin drummer | 1.7× | 1.3× | 100% | 89% | 1.8× | 1.3× | 2.4× | 1.1× |
 
 ### 5.3 Against the same-picture trick
 
@@ -218,20 +217,20 @@ This proves that the *mechanism* has no seam. It says nothing about how good a r
 Stock H3 is on the left and circular time on the right, from the same prompt and the same seed. The two look different because changing time changes the whole picture. Watch for the restart.
 
 > [!IMPORTANT]
-> ⏳ **Rendering.** These are the clips measured above, at 864x480 or 480x864. The full-size versions will replace them.
+> ⏳ **Rendering.** These are the clips measured above, at 864x480 or 480x864. The full-size versions will replace them. At this small size you can see that H3 draws fast movement, such as flames, in faint square tiles. It does so with and without circular time.
 
 | Stock H3 | Circular time |
 |---|---|
-| ![Knitted fox, stock H3](images/fox-stock.webp)<br>**Knitted fox**, jump 4.9× | ![Knitted fox, circular time](images/fox-circular.webp)<br>**Knitted fox**, jump 1.1× |
-| ![Clockwork, stock H3](images/clockwork-stock.webp)<br>**Clockwork**, jump 2.0× | ![Clockwork, circular time](images/clockwork-circular.webp)<br>**Clockwork**, jump 1.1× |
-| ![Waves, stock H3](images/waves-stock.webp)<br>**Waves**, jump 8.8× | ![Waves, circular time](images/waves-circular.webp)<br>**Waves**, jump 1.7× |
-| ![Train window, stock H3](images/train-stock.webp)<br>**Train window**, jump 7.5× | ![Train window, circular time](images/train-circular.webp)<br>**Train window**, jump 1.0× |
-| ![Cyclist, stock H3](images/cyclist-stock.webp)<br>**Cyclist**, jump 4.8× | ![Cyclist, circular time](images/cyclist-circular.webp)<br>**Cyclist**, jump 1.0× |
-| ![Jellyfish, stock H3](images/jellyfish-stock.webp)<br>**Jellyfish**, jump 8.2× | ![Jellyfish, circular time](images/jellyfish-circular.webp)<br>**Jellyfish**, jump 1.3× |
-| ![Lighthouse orbit, stock H3: not rendered yet](images/rendering-p.png)<br>**Lighthouse orbit**, jump ⏳ | ![Lighthouse orbit, circular time: not rendered yet](images/rendering-p.png)<br>**Lighthouse orbit**, jump ⏳ |
-| ![Campfire, stock H3: not rendered yet](images/rendering-p.png)<br>**Campfire**, jump ⏳ | ![Campfire, circular time: not rendered yet](images/rendering-p.png)<br>**Campfire**, jump ⏳ |
-| ![Potter's hands, stock H3: not rendered yet](images/rendering-p.png)<br>**Potter's hands**, jump ⏳ | ![Potter's hands, circular time: not rendered yet](images/rendering-p.png)<br>**Potter's hands**, jump ⏳ |
-| ![Tin drummer, stock H3: not rendered yet](images/rendering-p.png)<br>**Tin drummer**, jump ⏳ | ![Tin drummer, circular time: not rendered yet](images/rendering-p.png)<br>**Tin drummer**, jump ⏳ |
+| <img src="images/fox-stock.avif" width="430" alt="Knitted fox, stock H3"><br>**Knitted fox**, jump 4.9× | <img src="images/fox-circular.avif" width="430" alt="Knitted fox, circular time"><br>**Knitted fox**, jump 1.1× |
+| <img src="images/clockwork-stock.avif" width="430" alt="Clockwork, stock H3"><br>**Clockwork**, jump 2.0× | <img src="images/clockwork-circular.avif" width="430" alt="Clockwork, circular time"><br>**Clockwork**, jump 1.1× |
+| <img src="images/waves-stock.avif" width="430" alt="Waves, stock H3"><br>**Waves**, jump 8.8× | <img src="images/waves-circular.avif" width="430" alt="Waves, circular time"><br>**Waves**, jump 1.7× |
+| <img src="images/train-stock.avif" width="430" alt="Train window, stock H3"><br>**Train window**, jump 7.5× | <img src="images/train-circular.avif" width="430" alt="Train window, circular time"><br>**Train window**, jump 1.0× |
+| <img src="images/cyclist-stock.avif" width="430" alt="Cyclist, stock H3"><br>**Cyclist**, jump 4.8× | <img src="images/cyclist-circular.avif" width="430" alt="Cyclist, circular time"><br>**Cyclist**, jump 1.0× |
+| <img src="images/jellyfish-stock.avif" width="300" alt="Jellyfish, stock H3"><br>**Jellyfish**, jump 8.2× | <img src="images/jellyfish-circular.avif" width="300" alt="Jellyfish, circular time"><br>**Jellyfish**, jump 1.3× |
+| <img src="images/orbit-stock.avif" width="300" alt="Lighthouse orbit, stock H3"><br>**Lighthouse orbit**, jump 5.1× | <img src="images/orbit-circular.avif" width="300" alt="Lighthouse orbit, circular time"><br>**Lighthouse orbit**, jump 0.9× |
+| <img src="images/campfire-stock.avif" width="300" alt="Campfire, stock H3"><br>**Campfire**, jump 1.7× | <img src="images/campfire-circular.avif" width="300" alt="Campfire, circular time"><br>**Campfire**, jump 1.2× |
+| <img src="images/potter-stock.avif" width="300" alt="Potter's hands, stock H3"><br>**Potter's hands**, jump 3.8× | <img src="images/potter-circular.avif" width="300" alt="Potter's hands, circular time"><br>**Potter's hands**, jump 1.3× |
+| <img src="images/drummer-stock.avif" width="300" alt="Tin drummer, stock H3"><br>**Tin drummer**, jump 1.7× | <img src="images/drummer-circular.avif" width="300" alt="Tin drummer, circular time"><br>**Tin drummer**, jump 1.3× |
 
 ## 6 Sound
 

@@ -9,23 +9,23 @@ Each pair has the same prompt and the same seed. Watch the left side for the jum
 <!-- comparisons: start -->
 | Stock H3 | Circular time |
 |---|---|
-| ![Knitted fox, stock H3](docs/images/fox-stock.webp)<br>**Knitted fox**, jump 4.9× | ![Knitted fox, circular time](docs/images/fox-circular.webp)<br>**Knitted fox**, jump 1.1× |
-| ![Clockwork, stock H3](docs/images/clockwork-stock.webp)<br>**Clockwork**, jump 2.0× | ![Clockwork, circular time](docs/images/clockwork-circular.webp)<br>**Clockwork**, jump 1.1× |
-| ![Waves, stock H3](docs/images/waves-stock.webp)<br>**Waves**, jump 8.8× | ![Waves, circular time](docs/images/waves-circular.webp)<br>**Waves**, jump 1.7× |
-| ![Train window, stock H3](docs/images/train-stock.webp)<br>**Train window**, jump 7.5× | ![Train window, circular time](docs/images/train-circular.webp)<br>**Train window**, jump 1.0× |
-| ![Cyclist, stock H3](docs/images/cyclist-stock.webp)<br>**Cyclist**, jump 4.8× | ![Cyclist, circular time](docs/images/cyclist-circular.webp)<br>**Cyclist**, jump 1.0× |
-| ![Jellyfish, stock H3](docs/images/jellyfish-stock.webp)<br>**Jellyfish**, jump 8.2× | ![Jellyfish, circular time](docs/images/jellyfish-circular.webp)<br>**Jellyfish**, jump 1.3× |
-| ![Lighthouse orbit, stock H3: not rendered yet](docs/images/rendering-p.png)<br>**Lighthouse orbit**, jump ⏳ | ![Lighthouse orbit, circular time: not rendered yet](docs/images/rendering-p.png)<br>**Lighthouse orbit**, jump ⏳ |
-| ![Campfire, stock H3: not rendered yet](docs/images/rendering-p.png)<br>**Campfire**, jump ⏳ | ![Campfire, circular time: not rendered yet](docs/images/rendering-p.png)<br>**Campfire**, jump ⏳ |
-| ![Potter's hands, stock H3: not rendered yet](docs/images/rendering-p.png)<br>**Potter's hands**, jump ⏳ | ![Potter's hands, circular time: not rendered yet](docs/images/rendering-p.png)<br>**Potter's hands**, jump ⏳ |
-| ![Tin drummer, stock H3: not rendered yet](docs/images/rendering-p.png)<br>**Tin drummer**, jump ⏳ | ![Tin drummer, circular time: not rendered yet](docs/images/rendering-p.png)<br>**Tin drummer**, jump ⏳ |
+| <img src="docs/images/fox-stock.avif" width="430" alt="Knitted fox, stock H3"><br>**Knitted fox**, jump 4.9× | <img src="docs/images/fox-circular.avif" width="430" alt="Knitted fox, circular time"><br>**Knitted fox**, jump 1.1× |
+| <img src="docs/images/clockwork-stock.avif" width="430" alt="Clockwork, stock H3"><br>**Clockwork**, jump 2.0× | <img src="docs/images/clockwork-circular.avif" width="430" alt="Clockwork, circular time"><br>**Clockwork**, jump 1.1× |
+| <img src="docs/images/waves-stock.avif" width="430" alt="Waves, stock H3"><br>**Waves**, jump 8.8× | <img src="docs/images/waves-circular.avif" width="430" alt="Waves, circular time"><br>**Waves**, jump 1.7× |
+| <img src="docs/images/train-stock.avif" width="430" alt="Train window, stock H3"><br>**Train window**, jump 7.5× | <img src="docs/images/train-circular.avif" width="430" alt="Train window, circular time"><br>**Train window**, jump 1.0× |
+| <img src="docs/images/cyclist-stock.avif" width="430" alt="Cyclist, stock H3"><br>**Cyclist**, jump 4.8× | <img src="docs/images/cyclist-circular.avif" width="430" alt="Cyclist, circular time"><br>**Cyclist**, jump 1.0× |
+| <img src="docs/images/jellyfish-stock.avif" width="300" alt="Jellyfish, stock H3"><br>**Jellyfish**, jump 8.2× | <img src="docs/images/jellyfish-circular.avif" width="300" alt="Jellyfish, circular time"><br>**Jellyfish**, jump 1.3× |
+| <img src="docs/images/orbit-stock.avif" width="300" alt="Lighthouse orbit, stock H3"><br>**Lighthouse orbit**, jump 5.1× | <img src="docs/images/orbit-circular.avif" width="300" alt="Lighthouse orbit, circular time"><br>**Lighthouse orbit**, jump 0.9× |
+| <img src="docs/images/campfire-stock.avif" width="300" alt="Campfire, stock H3"><br>**Campfire**, jump 1.7× | <img src="docs/images/campfire-circular.avif" width="300" alt="Campfire, circular time"><br>**Campfire**, jump 1.2× |
+| <img src="docs/images/potter-stock.avif" width="300" alt="Potter's hands, stock H3"><br>**Potter's hands**, jump 3.8× | <img src="docs/images/potter-circular.avif" width="300" alt="Potter's hands, circular time"><br>**Potter's hands**, jump 1.3× |
+| <img src="docs/images/drummer-stock.avif" width="300" alt="Tin drummer, stock H3"><br>**Tin drummer**, jump 1.7× | <img src="docs/images/drummer-circular.avif" width="300" alt="Tin drummer, circular time"><br>**Tin drummer**, jump 1.3× |
 <!-- comparisons: end -->
 
 Here are three laps of the fox, seen through a single column of the picture. Stock H3 has a cut at every restart, and circular time runs straight through:
 
 ![One column of pixels from the walking fox, laid side by side over three laps. Stock H3 shows a hard vertical cut at each join. With circular time the picture runs straight through.](docs/images/slices.png)
 
-⏳ Some clips are still rendering, and so is the comparison with the usual trick of using one picture as both first and last frame. [All the measurements so far](docs/whitepaper.md#5-results).
+⏳ Still rendering: full-size versions of these clips, and the comparison with the usual trick of using one picture as both first and last frame. [All the measurements so far](docs/whitepaper.md#5-results).
 
 ## How it works
 
