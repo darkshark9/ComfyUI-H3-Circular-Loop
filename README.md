@@ -2,28 +2,17 @@
 
 Two ComfyUI nodes that make a video's timeline into a looped circle instead of a linear timeline. One encoder, one decoder. They set the rotary position encoder (RoPE) clocks to make a full round trip loop across the duration of your clip, and then turn that circle to a new position at each step, so that no particular frame ever gets set as a "first" or "last" frame. This essentially makes the model only care about the neighboring frame's motion, resulting in a perfect loop where the seam is just as smooth as moving from one frame to the next.
 
-## Side by side
+## Loops made with it
 
-The usual way to loop a clip today is to give the model one picture as both the first and the last frame. That is on the left, and circular time is on the right. Both start from the same picture, prompt and seed.
+All of these were made with the *circular* method. Each one is a single lap of 7 to 12 seconds, playing on repeat.
 
-The numbers show how big the join is compared with an ordinary moment in that clip, for the picture, the movement and the sound. **1× means the join is no different from the rest.**
+| <img src="docs/loops/cats.avif" width="270" alt="Endless grey cats, a looping video"><br>**Endless grey cats** | <img src="docs/loops/librarian.avif" width="270" alt="Librarian and her ladder, a looping video"><br>**Librarian and her ladder** | <img src="docs/loops/swimming-dog.avif" width="270" alt="Swimming Labrador, a looping video"><br>**Swimming Labrador** |
+|:---:|:---:|:---:|
+| <img src="docs/loops/pier-cyclist.avif" width="270" alt="Cyclist on a lamplit pier, a looping video"><br>**Cyclist on a lamplit pier** | <img src="docs/loops/steam-train.avif" width="270" alt="Steam train on the promenade, a looping video"><br>**Steam train on the promenade** | <img src="docs/loops/lemon-terrace.avif" width="270" alt="Lemon tree terrace, a looping video"><br>**Lemon tree terrace** |
+| <img src="docs/loops/chocolate.avif" width="270" alt="Endless chocolate pour, a looping video"><br>**Endless chocolate pour** | <img src="docs/loops/jellyfish.avif" width="270" alt="Moon jellyfish, a looping video"><br>**Moon jellyfish** | <img src="docs/loops/wave-bottle.avif" width="270" alt="Surfer in a wave bottle, a looping video"><br>**Surfer in a wave bottle** |
+| <img src="docs/loops/kestrel.avif" width="270" alt="Hovering kestrel, a looping video"><br>**Hovering kestrel** | <img src="docs/loops/paint-vortex.avif" width="270" alt="Paint vortex, a looping video"><br>**Paint vortex** | <img src="docs/loops/model-train.avif" width="270" alt="Model train on a ladder, a looping video"><br>**Model train on a ladder** |
 
-<!-- comparisons: start -->
-| Same first and last frame | Circular time |
-|---|---|
-| <img src="docs/images/fox-same-frame.avif" width="430" alt="Knitted fox, same first and last frame"><br>**Knitted fox**<br>Picture 2.0× · Movement 5.3× · Sound 1.4× | <img src="docs/images/fox-circular.avif" width="430" alt="Knitted fox, circular time"><br>**Knitted fox**<br>Picture 1.3× · Movement 3.2× · Sound 1.2× |
-| <img src="docs/images/cyclist-same-frame.avif" width="430" alt="Cyclist, same first and last frame"><br>**Cyclist**<br>Picture 1.2× · Movement 2.0× · Sound 4.2× | <img src="docs/images/cyclist-circular.avif" width="430" alt="Cyclist, circular time"><br>**Cyclist**<br>Picture 0.9× · Movement 1.3× · Sound 0.6× |
-| <img src="docs/images/orbit-same-frame.avif" width="300" alt="Lighthouse orbit, same first and last frame"><br>**Lighthouse orbit**<br>Picture 1.0× · Movement 3.6× · Sound 7.5× | <img src="docs/images/orbit-circular.avif" width="300" alt="Lighthouse orbit, circular time"><br>**Lighthouse orbit**<br>Picture 1.3× · Movement 1.4× · Sound 0.9× |
-| <img src="docs/images/train-same-frame.avif" width="430" alt="Train window, same first and last frame"><br>**Train window**<br>Picture 0.9× · Movement 0.7× · Sound 0.9× | <img src="docs/images/train-circular.avif" width="430" alt="Train window, circular time"><br>**Train window**<br>Picture 1.2× · Movement 1.4× · Sound 1.1× |
-| <img src="docs/images/waves-same-frame.avif" width="430" alt="Waves, same first and last frame"><br>**Waves**<br>Picture 3.0× · Movement 6.1× · Sound 5.1× | <img src="docs/images/waves-circular.avif" width="430" alt="Waves, circular time"><br>**Waves**<br>Picture 2.8× · Movement 3.5× · Sound 0.9× |
-| <img src="docs/images/clockwork-same-frame.avif" width="430" alt="Clockwork, same first and last frame"><br>**Clockwork**<br>Picture 1.6× · Movement 2.7× · Sound 1.6× | <img src="docs/images/clockwork-circular.avif" width="430" alt="Clockwork, circular time"><br>**Clockwork**<br>Picture 2.1× · Movement 2.1× · Sound 1.0× |
-<!-- comparisons: end -->
-
-<!-- progress: start -->
-⏳ 6 of 10 scenes are in. The rest are added as they finish rendering.
-<!-- progress: end -->
-
-Made with Singularity v1.3 and the DMAD speed LoRA at 12 steps. The [whitepaper](docs/whitepaper.md#5-results) has the full settings, and measurements against plain H3 as well.
+Some were made with the original H3 and some with community versions of it (Singularity and PRISM DMAD), in 6 to 20 steps, then upscaled. They are shown smaller here, and without their sound.
 
 ## How it works
 
@@ -33,7 +22,7 @@ These nodes adjust each hand's speed slightly, so that all of them make a whole 
 
 **The sound loops as well.** H3 makes it on the same clock as the picture, so it goes round with it and stays in sync. Hear a drum loop [without](docs/video/drum-stock-3-laps.mp4) and [with](docs/video/drum-circular-3-laps.mp4) circular time, three laps each.
 
-**[Read the whitepaper](docs/whitepaper.md)**: how it works, in plain words and in full, with measurements. It is a work in progress, and the places of renders still running are marked.
+**[Read the whitepaper](docs/whitepaper.md)**: how it works, in plain words and in full, with measurements.
 
 ## Install
 

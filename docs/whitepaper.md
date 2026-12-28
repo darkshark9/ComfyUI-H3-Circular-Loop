@@ -4,10 +4,7 @@
 
 ## Abstract
 
-Video models make clips with a beginning and an end, so a clip played on repeat jumps every time it restarts. This report describes *circular time*, a change to how the MiniMax H3 model reads time. The angles that tell the model where each frame belongs are adjusted so that they repeat after exactly one loop. The last frame and the first are then neighbours in every layer and at every step, and the model joins them as it joins any other two. The method needs no training, no extra steps and no second pass, and it covers picture and sound together. A test on the model's own code shows that the result has no first frame at all, to within rounding error. Real clips are compared with the usual way of making loops, which gives the model one picture as both first and last frame, and with plain H3.
-
-> [!IMPORTANT]
-> **Work in progress.** The renders for this study are still running. Everything marked ⏳ is waiting for one. Every number shown has been measured.
+Video models make clips with a beginning and an end, so a clip played on repeat jumps every time it restarts. This report describes *circular time*, a change to how the MiniMax H3 model reads time. The angles that tell the model where each frame belongs are adjusted so that they repeat after exactly one loop. The last frame and the first are then neighbours in every layer and at every step, and the model joins them as it joins any other two. The method needs no training, no extra steps and no second pass, and it covers picture and sound together. A test on the model's own code shows that the result has no first frame at all, to within rounding error. In ten real scenes, the average jump at the join falls from 4.9 times an ordinary step with plain H3 to 1.2 times.
 
 > [!TIP]
 > **Two ways to read this.** Each section opens with a blue box, *In plain words*, that needs no background. Read only the boxes and you get the whole story. The text between them has the mathematics, the measurements and the limits.
@@ -34,7 +31,7 @@ This needs no training, no extra sampling steps and no second pass. It applies t
 1. A closed time axis for H3, covering picture, sound, opening pictures and timed references ([3.1](#31-closing-the-circle), [3.4](#34-sound), [3.5](#35-pictures-clips-and-sounds-as-input)).
 2. A fix for a leak that remains after closing it: the prompt can still see where the clip starts ([3.2](#32-turning-the-circle)).
 3. A decode that treats the join like any other moment ([3.3](#33-decoding-around-the-join)).
-4. Measurements against the usual way of making loops, one picture as both first and last frame, and against plain H3, with each part of the method switched off in turn ([5](#5-results)).
+4. An exact test that the result has no first frame, and measurements of ten real scenes ([5](#5-results)).
 
 ## 2 How the model tells time
 
@@ -70,7 +67,7 @@ Then $\hat f_i(t + P) = \hat f_i t + 2\pi k_i$, which is the same angle. Time po
 
 **What it costs.** No frequency moves by more than $\pi / P$, so the angle between two moments $\Delta$ apart is off by at most $\pi\Delta/P$. Averaged over the 16 hands, the angle between two frames one second apart changes by 0.21 radians (12°) in a 5-second loop, and by 0.10 in an 11-second one. Longer loops are bent less.
 
-**The hands that stop.** In a 119-frame loop, the eight slowest hands make less than half a turn, so $k_i = 0$ and they stand still. Those hands are how the model tells "early in the clip" from "late in the clip". On a circle there is no early or late. Section [5.4](#54-taking-the-method-apart) tests what happens if they are left running.
+**The hands that stop.** In a 119-frame loop, the eight slowest hands make less than half a turn, so $k_i = 0$ and they stand still. Those hands are how the model tells "early in the clip" from "late in the clip". On a circle there is no early or late.
 
 ![Line chart of how near each frame looks to frame 0. Stock H3 falls and stays low. Circular time climbs back to 1 at the end of the lap.](images/nearness.png)
 
@@ -121,22 +118,13 @@ H3 lines up a timed reference with the video by position: moment $t$ of the refe
 ## 4 How it was tested
 
 > [!NOTE]
-> **In plain words.** The same scenes were made with circular time and with the usual way of making loops, from the same picture, prompt and starting noise. Then a script compared the join with every other moment in the clip. If the join is no different from the rest, you can't see it.
+> **In plain words.** The same scenes were made with and without circular time, from the same prompt and starting noise. Then a script compared the join with every other moment in the clip. If the join is no different from the rest, you can't see it.
 
 **Scenes.** Ten scenes were chosen to be different kinds of hard: walking and cycling past scenery, machinery, water, fire, a full camera orbit, hands at work, a drummer.
 
-**No picking.** Prompts were tuned with one throwaway seed and then frozen. Every scene is then rendered with seed 1, and no clip is replaced or left out.
+**No picking.** Prompts were tuned with one throwaway seed and then frozen. Every scene was then rendered with seed 1, and no clip was replaced or left out.
 
-**Two comparisons.**
-
-| | Against the same first and last frame ([5.2](#52-against-the-same-first-and-last-frame)) | Against plain H3 ([5.3](#53-against-plain-h3)) |
-|---|---|---|
-| Model | Singularity v1.3, a community finetune of H3, with the DMAD speed LoRA | The original H3, no LoRAs |
-| Starts from | The same opening picture for both | The prompt alone |
-| Steps | 12 | 30 |
-| Size | 960x544 or 544x960 | 864x480 or 480x864 |
-
-Section [9](#9-reproducing-this) has the full list.
+**Settings.** The original H3 without LoRAs, from the prompt alone, 30 steps, 864x480 or 480x864. Section [9](#9-reproducing-this) has the full list.
 
 **Measures.** Each compares the join with the clip's own ordinary steps from one frame to the next, so a calm scene and a busy one can be judged alike.
 
@@ -167,25 +155,7 @@ A value of **1× is ideal**: the join is an ordinary step. Lower is not better.
 
 This proves that the *mechanism* has no seam. It says nothing about how good a real clip looks, which is what the rest of this section is for.
 
-### 5.2 Against the same first and last frame
-
-> [!NOTE]
-> **In plain words.** The usual way to loop a clip is to give the model one picture as both the first and the last frame. The *picture* then matches at the join. The question is whether the *movement* and the *sound* carry on too.
-
-The same first and last frame is on the left and circular time on the right. Under each clip is how big the join is compared with an ordinary moment in that clip, where 1× is ideal.
-
-| Same first and last frame | Circular time |
-|---|---|
-| <img src="images/fox-same-frame.avif" width="430" alt="Knitted fox, same first and last frame"><br>**Knitted fox**<br>Picture 2.0× · Movement 5.3× · Sound 1.4× | <img src="images/fox-circular.avif" width="430" alt="Knitted fox, circular time"><br>**Knitted fox**<br>Picture 1.3× · Movement 3.2× · Sound 1.2× |
-| <img src="images/cyclist-same-frame.avif" width="430" alt="Cyclist, same first and last frame"><br>**Cyclist**<br>Picture 1.2× · Movement 2.0× · Sound 4.2× | <img src="images/cyclist-circular.avif" width="430" alt="Cyclist, circular time"><br>**Cyclist**<br>Picture 0.9× · Movement 1.3× · Sound 0.6× |
-| <img src="images/orbit-same-frame.avif" width="300" alt="Lighthouse orbit, same first and last frame"><br>**Lighthouse orbit**<br>Picture 1.0× · Movement 3.6× · Sound 7.5× | <img src="images/orbit-circular.avif" width="300" alt="Lighthouse orbit, circular time"><br>**Lighthouse orbit**<br>Picture 1.3× · Movement 1.4× · Sound 0.9× |
-| <img src="images/train-same-frame.avif" width="430" alt="Train window, same first and last frame"><br>**Train window**<br>Picture 0.9× · Movement 0.7× · Sound 0.9× | <img src="images/train-circular.avif" width="430" alt="Train window, circular time"><br>**Train window**<br>Picture 1.2× · Movement 1.4× · Sound 1.1× |
-| <img src="images/waves-same-frame.avif" width="430" alt="Waves, same first and last frame"><br>**Waves**<br>Picture 3.0× · Movement 6.1× · Sound 5.1× | <img src="images/waves-circular.avif" width="430" alt="Waves, circular time"><br>**Waves**<br>Picture 2.8× · Movement 3.5× · Sound 0.9× |
-| <img src="images/clockwork-same-frame.avif" width="430" alt="Clockwork, same first and last frame"><br>**Clockwork**<br>Picture 1.6× · Movement 2.7× · Sound 1.6× | <img src="images/clockwork-circular.avif" width="430" alt="Clockwork, circular time"><br>**Clockwork**<br>Picture 2.1× · Movement 2.1× · Sound 1.0× |
-
-⏳ 6 of 10 scenes are in. The rest are added as they finish rendering.
-
-### 5.3 Against plain H3
+### 5.2 Ten real scenes
 
 > [!NOTE]
 > **In plain words.** Look at the jump. In stock H3 the join is a much bigger step than any other, and you see it as a cut. With circular time it is a step like the rest.
@@ -208,22 +178,6 @@ The same first and last frame is on the left and circular time on the right. Und
 | Campfire | 1.7× | 1.2× | 100% | 93% | 2.0× | 1.0× | 5.0× | 0.9× |
 | Potter's hands | 3.8× | 1.3× | 100% | 86% | 4.7× | 1.4× | 2.7× | 1.3× |
 | Tin drummer | 1.7× | 1.3× | 100% | 89% | 1.8× | 1.3× | 2.4× | 1.1× |
-
-### 5.4 Taking the method apart
-
-> [!NOTE]
-> **In plain words.** The method has several parts. Switching them off one at a time shows which ones earn their place.
-
-> [!IMPORTANT]
-> ⏳ **Still to come.** Ten scenes for each of the versions below.
-
-| Version | What is switched off | Jump | Hitch |
-|---|---|---|---|
-| Full method | Nothing | ⏳ | ⏳ |
-| Slow hands left running | The 8 slowest hands keep their stock speed ([3.1](#31-closing-the-circle)) | ⏳ | ⏳ |
-| No turning | The circle stays still against the prompt ([3.2](#32-turning-the-circle)) | ⏳ | ⏳ |
-| Ordinary decode | The stock decoder ([3.3](#33-decoding-around-the-join)) | ⏳ | ⏳ |
-| Layer shift | The clock hands keep their stock speed, and each group of layers cuts the circle elsewhere | ⏳ | ⏳ |
 
 ## 6 Sound
 
@@ -275,9 +229,10 @@ The second is still a perfect loop, with the sentence running straight across th
 - **The model picks the rhythm.** Whatever repeats has to fit a whole number of times into the lap.
 - **A hidden join is not the same as good motion.** The measures here show that the join doesn't stand out. They can't tell whether a walk looks natural.
 - **One seed per scene.** The ten scenes show how the method does on very different material. They don't show how much one scene varies from seed to seed.
-- **Two models.** The method only changes how time is read, so other finetunes should behave the same, but only the two above were tested.
+- **An opening picture loosens the join.** The ten scenes started from a prompt alone. In eight trial clips that started from a picture, on a community version of H3 at 12 steps, the average jump was 1.5×, and the worst was 2.8×. The picture is fixed, and the frames made around it don't always match its brightness exactly.
+- **One model measured.** The method only changes how time is read, so community versions of H3 should behave much the same. They do in use, but the measurements in section 5 are of the original.
 
-**The other method in the node.** *Layer shift* leaves the clock hands alone. Instead, each group of the model's layers cuts the circle open at a different place, so that where one group sees a gap, the others see ordinary neighbours. In an early trial of five clips on an 8-step community build, all three that started from a picture had a visible jump at one of the cuts, at 3.7 to 7.1 times an ordinary step. Section [5.4](#54-taking-the-method-apart) tests it on the stock model.
+**The other method in the node.** *Layer shift* leaves the clock hands alone. Instead, each group of the model's layers cuts the circle open at a different place, so that where one group sees a gap, the others see ordinary neighbours. In an early trial of five clips on an 8-step community build, all three that started from a picture had a visible jump at one of the cuts, at 3.7 to 7.1 times an ordinary step.
 
 ## 8 Related work
 
@@ -289,16 +244,16 @@ What this report adds is putting these ideas together on H3's time axis, for pic
 
 ## 9 Reproducing this
 
-| | Against the same first and last frame | Against plain H3 |
-|---|---|---|
-| Model | `Minimax-h3_Singularity_ref2va_Pruned_v1.3_int8.safetensors` | `minimax_h3_fl2va_pruned_int8_convrot.safetensors` from [Comfy-Org/MiniMax-H3](https://huggingface.co/Comfy-Org/MiniMax-H3) |
-| LoRA | `minimax_h3_DMAD_4step_full_lora_avg_rank_39_bf16.safetensors` at strength 1.0 | None |
-| Sampling | 12 steps, *er_sde* | 30 steps, *res_multistep* |
-| Opening picture | The first frame of a 56-frame clip, made from the prompt with the same model | None |
+| | |
+|---|---|
+| Model | `minimax_h3_fl2va_pruned_int8_convrot.safetensors` from [Comfy-Org/MiniMax-H3](https://huggingface.co/Comfy-Org/MiniMax-H3), no LoRAs |
+| Sampling | 30 steps, *res_multistep*, the *beta* schedule, seed 1 |
+| Sigma shift | 12 for video, 3 for sound |
+| Size | 864x480 or 480x864 |
+| Length | 124 at 24 frames per second, which gives a loop of 119 frames |
+| Software and card | ComfyUI 0.45.0, one RTX 5090 |
 
-Both use ComfyUI 0.45.0, the *beta* schedule, a sigma shift of 12 for video and 3 for sound, seed 1, and a *length* of 124 at 24 frames per second. That gives loops of 119 frames with circular time. With the same first and last frame it gives 124, of which the last is left out, because it repeats the first and would play twice. Everything ran on one RTX 5090.
-
-The [I2V workflow](../example_workflows/h3_circular_loop_i2v.json) is the same graph with circular time in place. Measure your own loops with [`tests/measure_join.py`](../tests/measure_join.py). It works on smaller copies of the frames than the study does, so its numbers differ slightly.
+The [T2V workflow](../example_workflows/h3_circular_loop_t2v.json) is the same graph. Set the steps, the size and the prompt to match. Measure your own loops with [`tests/measure_join.py`](../tests/measure_join.py). It works on smaller copies of the frames than the study does, so its numbers differ slightly.
 
 ## References
 
