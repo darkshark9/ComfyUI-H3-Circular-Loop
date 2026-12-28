@@ -45,7 +45,7 @@ H3 is a diffusion transformer. It starts from noise for the whole clip and remov
 
 $$f_i = 10000^{-i/16}, \qquad i = 0, \dots, 15$$
 
-Attention between two tokens at times $t_1$ and $t_2$ depends on time only through the angles $f_i\,(t_1 - t_2)$. These are the clock hands: hand $i$ stands at angle $f_i t$.
+Attention between two tokens at times $t_1$ and $t_2$ depends on time only through the angles $f_i(t_1 - t_2)$. These are the clock hands: hand $i$ stands at angle $f_i t$.
 
 One video frame is $5/3$ units of $t$, and one step of sound is 1 unit, so both share one axis. A loop of $N$ frames lasts $P = \tfrac{5}{3}N$ units. For the 5-second loop used here, $N = 119$ and $P = 198.3$.
 
@@ -64,9 +64,9 @@ The clip would close by itself if every $f_i P$ were a whole number of turns. No
 
 Each frequency moves to the nearest one that completes whole turns in one lap:
 
-$$\hat f_i = \frac{2\pi}{P}\,k_i, \qquad k_i = \mathrm{round}\!\left(\frac{f_i P}{2\pi}\right)$$
+$$\hat f_i = \frac{2\pi}{P} k_i, \qquad k_i = \mathrm{round}\left(\frac{f_i P}{2\pi}\right)$$
 
-Then $\hat f_i\,(t + P) = \hat f_i\,t + 2\pi k_i$, which is the same angle. Time positions now live on a circle of circumference $P$. Because every layer reads the same angles, the circle holds in every layer and at every step.
+Then $\hat f_i(t + P) = \hat f_i t + 2\pi k_i$, which is the same angle. Time positions now live on a circle of circumference $P$. Because every layer reads the same angles, the circle holds in every layer and at every step.
 
 **What it costs.** No frequency moves by more than $\pi / P$, so the angle between two moments $\Delta$ apart is off by at most $\pi\Delta/P$. Averaged over the 16 hands, the angle between two frames one second apart changes by 0.21 radians (12°) in a 5-second loop, and by 0.10 in an 11-second one. Longer loops are bent less.
 
@@ -168,13 +168,13 @@ This proves that the *mechanism* has no seam. It says nothing about how good a r
 **Figure 5.** One column of the picture, drawn side by side over three laps, so that left to right is time. The arrows mark the joins.
 
 > [!IMPORTANT]
-> ⏳ **Rendering.** 2 of the 30 pairs are measured. The chart and the missing rows follow.
+> ⏳ **Rendering.** 3 of the 30 pairs are measured. The chart and the missing rows follow.
 
 | Scene | Jump: stock | Jump: circular | Rank: stock | Rank: circular | Hitch: stock | Hitch: circular | Sound: stock | Sound: circular |
 |---|---|---|---|---|---|---|---|---|
 | Knitted fox (1 of 3 seeds) | 4.9× | 1.1× | 100% | 93% | 18.9× | 1.3× | 1.4× | 0.8× |
 | Clockwork (1 of 3 seeds) | 2.0× | 1.1× | 100% | 79% | 3.8× | 0.9× | 1.9× | 0.7× |
-| Waves | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ |
+| Waves (1 of 3 seeds) | 8.8× | 1.7× | 100% | 94% | 42.1× | 1.5× | 3.5× | 1.1× |
 | Train window | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ |
 | Cyclist | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ |
 | Jellyfish | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ |
