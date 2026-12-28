@@ -127,7 +127,7 @@ H3 lines up a timed reference with the video by position: moment $t$ of the refe
 
 **No picking.** Prompts were tuned with one throwaway seed and then frozen. Every scene is then rendered with seed 1, and no clip is replaced or left out.
 
-**Settings.** The stock H3 model with no finetune and no LoRAs, 30 sampling steps, 119-frame loops (stock clips have 124 frames). The comparison clips are 864x480 or 480x864, and the examples in [5.5](#55-examples) are 1344x768 or 768x1344. Section [9](#9-reproducing-this) has the full list.
+**Settings.** The stock H3 model with no finetune and no LoRAs, 30 sampling steps, 119-frame loops (stock clips have 124 frames). The comparison clips are 864x480 or 480x864, and the full-size examples 1344x768 or 768x1344. Section [9](#9-reproducing-this) has the full list.
 
 **Measures.** Each compares the join with the clip's own ordinary steps from one frame to the next, so a calm scene and a busy one can be judged alike.
 
@@ -168,7 +168,7 @@ This proves that the *mechanism* has no seam. It says nothing about how good a r
 **Figure 5.** One column of the picture, drawn side by side over three laps, so that left to right is time. The arrows mark the joins.
 
 > [!IMPORTANT]
-> ⏳ **Rendering.** 4 of the 10 scenes are measured. The chart and the missing rows follow.
+> ⏳ **Rendering.** 6 of the 10 scenes are measured. The chart and the missing rows follow.
 
 | Scene | Jump: stock | Jump: circular | Rank: stock | Rank: circular | Hitch: stock | Hitch: circular | Sound: stock | Sound: circular |
 |---|---|---|---|---|---|---|---|---|
@@ -176,8 +176,8 @@ This proves that the *mechanism* has no seam. It says nothing about how good a r
 | Clockwork | 2.0× | 1.1× | 100% | 79% | 3.8× | 0.9× | 1.9× | 0.7× |
 | Waves | 8.8× | 1.7× | 100% | 94% | 42.1× | 1.5× | 3.5× | 1.1× |
 | Train window | 7.5× | 1.0× | 100% | 51% | 10.9× | 0.7× | 1.1× | 1.2× |
-| Cyclist | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ |
-| Jellyfish | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ |
+| Cyclist | 4.8× | 1.0× | 100% | 73% | 36.1× | 0.9× | 1.0× | 1.0× |
+| Jellyfish | 8.2× | 1.3× | 100% | 80% | 45.0× | 1.0× | 15.6× | 0.7× |
 | Lighthouse orbit | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ |
 | Campfire | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ |
 | Potter's hands | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ |
@@ -215,23 +215,23 @@ This proves that the *mechanism* has no seam. It says nothing about how good a r
 
 ### 5.5 Examples
 
-Stock H3 is on the left and circular time on the right, from the same prompt and the same seed (seed 1 in every case), at 1344x768 or 768x1344. The two look different because changing time changes the whole picture. Watch for the restart.
+Stock H3 is on the left and circular time on the right, from the same prompt and the same seed. The two look different because changing time changes the whole picture. Watch for the restart.
 
 > [!IMPORTANT]
-> ⏳ **Rendering.** The full-size examples come last. Each grey card will become an animation.
+> ⏳ **Rendering.** These are the clips measured above, at 864x480 or 480x864. The full-size versions will replace them.
 
-| | Stock H3 | Circular time |
-|---|---|---|
-| Knitted fox | ![Knitted fox, stock H3: not rendered yet](images/rendering-l.png) | ![Knitted fox, circular time: not rendered yet](images/rendering-l.png) |
-| Clockwork | ![Clockwork, stock H3: not rendered yet](images/rendering-l.png) | ![Clockwork, circular time: not rendered yet](images/rendering-l.png) |
-| Waves | ![Waves, stock H3: not rendered yet](images/rendering-l.png) | ![Waves, circular time: not rendered yet](images/rendering-l.png) |
-| Train window | ![Train window, stock H3: not rendered yet](images/rendering-l.png) | ![Train window, circular time: not rendered yet](images/rendering-l.png) |
-| Cyclist | ![Cyclist, stock H3: not rendered yet](images/rendering-l.png) | ![Cyclist, circular time: not rendered yet](images/rendering-l.png) |
-| Jellyfish | ![Jellyfish, stock H3: not rendered yet](images/rendering-p.png) | ![Jellyfish, circular time: not rendered yet](images/rendering-p.png) |
-| Lighthouse orbit | ![Lighthouse orbit, stock H3: not rendered yet](images/rendering-p.png) | ![Lighthouse orbit, circular time: not rendered yet](images/rendering-p.png) |
-| Campfire | ![Campfire, stock H3: not rendered yet](images/rendering-p.png) | ![Campfire, circular time: not rendered yet](images/rendering-p.png) |
-| Potter's hands | ![Potter's hands, stock H3: not rendered yet](images/rendering-p.png) | ![Potter's hands, circular time: not rendered yet](images/rendering-p.png) |
-| Tin drummer | ![Tin drummer, stock H3: not rendered yet](images/rendering-p.png) | ![Tin drummer, circular time: not rendered yet](images/rendering-p.png) |
+| Stock H3 | Circular time |
+|---|---|
+| ![Knitted fox, stock H3](images/fox-stock.webp)<br>**Knitted fox**, jump 4.9× | ![Knitted fox, circular time](images/fox-circular.webp)<br>**Knitted fox**, jump 1.1× |
+| ![Clockwork, stock H3](images/clockwork-stock.webp)<br>**Clockwork**, jump 2.0× | ![Clockwork, circular time](images/clockwork-circular.webp)<br>**Clockwork**, jump 1.1× |
+| ![Waves, stock H3](images/waves-stock.webp)<br>**Waves**, jump 8.8× | ![Waves, circular time](images/waves-circular.webp)<br>**Waves**, jump 1.7× |
+| ![Train window, stock H3](images/train-stock.webp)<br>**Train window**, jump 7.5× | ![Train window, circular time](images/train-circular.webp)<br>**Train window**, jump 1.0× |
+| ![Cyclist, stock H3](images/cyclist-stock.webp)<br>**Cyclist**, jump 4.8× | ![Cyclist, circular time](images/cyclist-circular.webp)<br>**Cyclist**, jump 1.0× |
+| ![Jellyfish, stock H3](images/jellyfish-stock.webp)<br>**Jellyfish**, jump 8.2× | ![Jellyfish, circular time](images/jellyfish-circular.webp)<br>**Jellyfish**, jump 1.3× |
+| ![Lighthouse orbit, stock H3: not rendered yet](images/rendering-p.png)<br>**Lighthouse orbit**, jump ⏳ | ![Lighthouse orbit, circular time: not rendered yet](images/rendering-p.png)<br>**Lighthouse orbit**, jump ⏳ |
+| ![Campfire, stock H3: not rendered yet](images/rendering-p.png)<br>**Campfire**, jump ⏳ | ![Campfire, circular time: not rendered yet](images/rendering-p.png)<br>**Campfire**, jump ⏳ |
+| ![Potter's hands, stock H3: not rendered yet](images/rendering-p.png)<br>**Potter's hands**, jump ⏳ | ![Potter's hands, circular time: not rendered yet](images/rendering-p.png)<br>**Potter's hands**, jump ⏳ |
+| ![Tin drummer, stock H3: not rendered yet](images/rendering-p.png)<br>**Tin drummer**, jump ⏳ | ![Tin drummer, circular time: not rendered yet](images/rendering-p.png)<br>**Tin drummer**, jump ⏳ |
 
 ## 6 Sound
 
