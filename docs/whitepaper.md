@@ -127,7 +127,7 @@ H3 lines up a timed reference with the video by position: moment $t$ of the refe
 
 **No picking.** Prompts were tuned with one throwaway seed and then frozen. The study uses seeds 1, 2 and 3 for every scene, and no clip is replaced or left out.
 
-**Settings.** The stock H3 model with no finetune and no LoRAs, 30 sampling steps, 119-frame loops (stock clips have 124 frames). The comparison clips are 864x480 or 480x864, and the examples in [5.7](#57-examples) are 1344x768 or 768x1344. Section [9](#9-reproducing-this) has the full list.
+**Settings.** The stock H3 model with no finetune and no LoRAs, 30 sampling steps, 119-frame loops (stock clips have 124 frames). The comparison clips are 864x480 or 480x864, and the examples in [5.5](#55-examples) are 1344x768 or 768x1344. Section [9](#9-reproducing-this) has the full list.
 
 **Measures.** Each compares the join with the clip's own ordinary steps from one frame to the next, so a calm scene and a busy one can be judged alike.
 
@@ -168,14 +168,14 @@ This proves that the *mechanism* has no seam. It says nothing about how good a r
 **Figure 5.** One column of the picture, drawn side by side over three laps, so that left to right is time. The arrows mark the joins.
 
 > [!IMPORTANT]
-> ⏳ **Rendering.** 3 of the 30 pairs are measured. The chart and the missing rows follow.
+> ⏳ **Rendering.** 4 of the 30 pairs are measured. The chart and the missing rows follow.
 
 | Scene | Jump: stock | Jump: circular | Rank: stock | Rank: circular | Hitch: stock | Hitch: circular | Sound: stock | Sound: circular |
 |---|---|---|---|---|---|---|---|---|
 | Knitted fox (1 of 3 seeds) | 4.9× | 1.1× | 100% | 93% | 18.9× | 1.3× | 1.4× | 0.8× |
 | Clockwork (1 of 3 seeds) | 2.0× | 1.1× | 100% | 79% | 3.8× | 0.9× | 1.9× | 0.7× |
 | Waves (1 of 3 seeds) | 8.8× | 1.7× | 100% | 94% | 42.1× | 1.5× | 3.5× | 1.1× |
-| Train window | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ |
+| Train window (1 of 3 seeds) | 7.5× | 1.0× | 100% | 51% | 10.9× | 0.7× | 1.1× | 1.2× |
 | Cyclist | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ |
 | Jellyfish | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ |
 | Lighthouse orbit | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ |
@@ -213,34 +213,7 @@ This proves that the *mechanism* has no seam. It says nothing about how good a r
 | Ordinary decode | The stock decoder ([3.3](#33-decoding-around-the-join)) | ⏳ | ⏳ |
 | Layer shift | The clock hands keep their stock speed, and each group of layers cuts the circle elsewhere | ⏳ | ⏳ |
 
-### 5.5 How many steps?
-
-> [!NOTE]
-> **In plain words.** More steps give the model more time to polish. The loop itself closed at every number tried here.
-
-The jump at the join, for the same scene and seed with circular time at different step counts:
-
-| Scene | 10 steps | 20 | 30 | 40 | 60 |
-|---|---|---|---|---|---|
-| Knitted fox (1344x768) | – | – | ⏳ | 1.0× | 1.0× |
-| Cyclist | 1.1× | 1.1× | ⏳ | 1.1× | 1.1× |
-| Train window | 0.9× | 1.0× | ⏳ | 1.0× | 1.0× |
-| Jellyfish | 1.2× | 1.2× | ⏳ | – | – |
-
-The join is about an ordinary step at every count tried. The movement needs more than 10: there, the jellyfish stumbled at the join (hitch 2.6×), and at 20 it didn't (0.9×). Beyond that, what changes is the detail. At full size, the fox at 40 and at 60 steps is nearly the same picture, so the extra time buys little. The study uses 30. (⏳ is still rendering, and – was not run.)
-
-### 5.6 How long can a loop be?
-
-> [!IMPORTANT]
-> ⏳ **Rendering.** Three scenes at five lengths, from 85 frames (3.5 seconds) to 357 (14.9 seconds).
-
-| Scene | 85 frames | 119 | 170 | 238 | 357 |
-|---|---|---|---|---|---|
-| Knitted fox | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ |
-| Waves | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ |
-| Campfire | ⏳ | ⏳ | ⏳ | ⏳ | ⏳ |
-
-### 5.7 Examples
+### 5.5 Examples
 
 Stock H3 is on the left and circular time on the right, from the same prompt and the same seed (seed 1 in every case), at 1344x768 or 768x1344. The two look different because changing time changes the whole picture. Watch for the restart.
 
