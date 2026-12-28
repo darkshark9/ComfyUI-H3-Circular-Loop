@@ -121,7 +121,7 @@ The second one is still a perfect loop, and the sentence runs straight across th
 
 ### Two practical tips
 
-- **For gapless sound, use *plays*.** MP4 stores sound in blocks of 32 milliseconds, so the sound track rarely ends at exactly the same moment as the picture, and some players leave a tiny gap when they restart a file. Setting *plays* to 3 on Loop Decode puts three laps in one file with no restart between them. For a game or a sound editor, connect the *audio* output to a Save Audio node, which saves the exact lap without loss.
+- **For gapless sound, use *plays*.** MP4 stores sound in blocks of 32 milliseconds, so the sound track rarely ends at exactly the same moment as the picture, and some players leave a tiny gap when they restart a file. Setting *plays* to 3 on the Circular Time Decoder puts three laps in one file with no restart between them. For a game or a sound editor, connect the *audio* output to a Save Audio node, which saves the exact lap without loss.
 - **Prompt for sound that is already going.** "Steady rain", "the constant hum of a fan" and "an even beat that never pauses" suit a loop. "A door slams" gives you a slam every lap.
 
 > **Under the hood.** Sound has 40 steps a second against 24 frames, and both sit on one time axis: a sound step is 1 unit and a frame is 5/3.

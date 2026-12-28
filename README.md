@@ -25,7 +25,8 @@ These nodes adjust each hand's speed slightly, so that all of them make a whole 
    ```
    git clone https://github.com/darkshark9/ComfyUI-H3-Circular-Loop
    ```
-2. Restart ComfyUI. There is nothing else to install.
+2. For the example workflows, also install [rgthree-comfy](https://github.com/rgthree/rgthree-comfy). They use its Power Lora Loader. The loop nodes themselves need nothing else.
+3. Restart ComfyUI.
 
 Made and tested on ComfyUI 0.45.0. Older versions have not been tried.
 
@@ -39,10 +40,12 @@ Drag one from [`example_workflows`](example_workflows) onto ComfyUI, or find the
 | **I2V** (image to video): [`h3_circular_loop_i2v.json`](example_workflows/h3_circular_loop_i2v.json) | A picture that becomes one frame of the loop | fl2va |
 | **Ref2V** (reference to video): [`h3_circular_loop_ref2v.json`](example_workflows/h3_circular_loop_ref2v.json) | Pictures, a clip or a sound that guide the loop without being frames of it | ref2va |
 
+They save ProRes 4:2:2 .mov files, ready for editing. The notes beside each workflow say how to get a small .mp4 instead.
+
 To add it to your own H3 workflow:
 
-1. Put **MiniMax H3 Loop Time** after the LoRAs and the sigma shift. Its *model* goes to the guider and its *latent* goes to the sampler.
-2. Replace both VAE decoders with **MiniMax H3 Loop Decode**.
+1. Put **darkshark's H3 Circular Time Encoder** after the LoRAs and the sigma shift. Its *model* goes to the guider and its *latent* goes to the sampler.
+2. Replace both VAE decoders with **darkshark's H3 Circular Time Decoder**.
 3. Leave *last_frame* unconnected.
 
 ## Models
@@ -62,7 +65,7 @@ All from [Comfy-Org/MiniMax-H3](https://huggingface.co/Comfy-Org/MiniMax-H3), wh
 - **Prompt:** describe motion that is already going on and keeps one steady pace. Starts, arrivals, countdowns, cuts and push-ins fight the loop. A locked camera, a gentle sway, a full orbit or a steady tracking shot all work.
 - **Length:** the loop is 5 frames shorter than the *length* you set. Use 124 for 5 seconds, 175 for 7, 243 for 10 or 362 for 15. The shortest loop is 51 frames.
 - **Sound:** steady sounds loop best. A beat may need a few seeds, and speech can start mid-sentence. [What to expect from different sounds](docs/how-it-works.md#what-happens-to-the-sound).
-- **Repeats:** *plays* on Loop Decode repeats the loop inside one file, with no gap in the sound between laps.
+- **Repeats:** *plays* on the Decoder repeats the loop inside one file, with no gap in the sound between laps.
 - **Opening pictures:** use *er_sde* as the sampler. *res_multistep* gave a bright flash at the join on one community build (Singularity); in a single test the standard model did not flash with either.
 - **References:** *in step* follows a reference clip's movement moment by moment, and *free* borrows only its look or voice. With a clip and a picture together, the clip tends to win.
 - **Method:** leave it on *circular*. *layer shift* is [an experiment that works less well](docs/how-it-works.md#the-other-method-layer-shift).
@@ -71,11 +74,13 @@ All from [Comfy-Org/MiniMax-H3](https://huggingface.co/Comfy-Org/MiniMax-H3), wh
 
 | What you see | What to do |
 |---|---|
-| Two red nodes, *MiniMax H3 Loop Time* and *MiniMax H3 Loop Decode* | The nodes are not in `custom_nodes`, or ComfyUI has not been restarted since |
+| *darkshark's H3 Circular Time Encoder* and *darkshark's H3 Circular Time Decoder* are red | This repo is not in `custom_nodes`, or ComfyUI has not been restarted since |
+| *Power Lora Loader* is red | Install rgthree-comfy, or delete the node and connect the model loader straight to *ModelSamplingMiniMaxH3* |
+| The preview has sound but no picture, or a browser or phone won't play the file | The workflows save ProRes .mov files for editing. For a small file that plays anywhere, set *bit_depth* and *chroma_subsampling* to auto and *codec* to none on **Create Video**, and *format* to mp4 on **Save Video** |
 | "This ComfyUI's H3 model no longer reads rope_freqs" | A ComfyUI update changed the H3 model. Please open an issue |
-| "The sampled latent is not the loop's own" | Connect *latent* from Loop Time to the sampler, not the one from the prompt node |
+| "The sampled latent is not the loop's own" | Connect *latent* from the Encoder to the sampler, not the one from the prompt node |
 | "A loop has no last frame" | Disconnect *last_frame* |
-| A visible jump at the join | Check that the video goes through Loop Decode, that *method* is *circular*, and that the prompt has no start or end in it |
+| A visible jump at the join | Check that the video goes through the Decoder, that *method* is *circular*, and that the prompt has no start or end in it |
 
 ## Tests
 

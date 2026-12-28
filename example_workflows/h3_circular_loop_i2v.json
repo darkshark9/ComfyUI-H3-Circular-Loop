@@ -13,7 +13,7 @@
    ],
    "size": [
     500,
-    860
+    1200
    ],
    "flags": {},
    "order": 0,
@@ -22,7 +22,7 @@
    "outputs": [],
    "properties": {},
    "widgets_values": [
-    "## Circular loop I2V (image to video)\n\nOne render that is already a loop: no crossfade and no second pass. The last frame runs straight into the first.\n\n**Needs** [ComfyUI-H3-Circular-Loop](https://github.com/darkshark9/ComfyUI-H3-Circular-Loop) in `ComfyUI/custom_nodes`. If two nodes are red, it is missing or ComfyUI has not been restarted since.\n\n### To use it\n1. Load your picture.\n2. Set the video's size on **Crop to the video's size** (steps of 32). The picture is cropped to fit, never stretched.\n3. Write the prompt. Keep its first line: H3 looks for it when it is given an opening picture.\n4. Queue it.\n\n### Length\nThe loop is 5 frames shorter than **length**.\n\n| Length | Loop | Seconds |\n|---|---|---|\n| 90 | 85 frames | 3.5 |\n| 124 | 119 frames | 5.0 |\n| 175 | 170 frames | 7.1 |\n| 243 | 238 frames | 9.9 |\n| 294 | 289 frames | 12.0 |\n| 362 | 357 frames | 14.9 |\n\n### Writing the prompt\nA loop has no beginning and no end, so describe motion that is **already going on and keeps one steady pace**. Leave out starts, arrivals, countdowns, \"then\" and \"finally\". Keep one continuous shot. The camera has to come round too: locked off, a gentle sway or a full orbit, not a push-in or a one-way pan.\n\n### Leave these alone\n- **method** stays on *circular*.\n- Both outputs of **MiniMax H3 Loop Time** go to the sampler side, and the result goes through **MiniMax H3 Loop Decode**, not the ordinary VAE decode.\n- **last_frame** stays unconnected. A loop has no last frame.\n- **er_sde** is the sampler here on purpose. With an opening picture, *res_multistep* gave a bright flash at the join on one H3 build (Singularity). In a single test the standard model did not flash with either.\n"
+    "## Circular loop I2V (image to video)\n\nOne render that is already a loop: no crossfade and no second pass. The last frame runs straight into the first.\n\n**Needs** two node packs in `ComfyUI/custom_nodes`: [ComfyUI-H3-Circular-Loop](https://github.com/darkshark9/ComfyUI-H3-Circular-Loop) for the loop, and [rgthree-comfy](https://github.com/rgthree/rgthree-comfy) for the LoRA loader. If a node is red, its pack is missing or ComfyUI has not been restarted since.\n\n### To use it\n1. Load your picture.\n2. Set the video's size on **Crop to the video's size** (steps of 32). The picture is cropped to fit, never stretched.\n3. Write the prompt. Keep its first line: H3 looks for it when it is given an opening picture.\n4. Queue it.\n\n### Length\nThe loop is 5 frames shorter than **length**.\n\n| Length | Loop | Seconds |\n|---|---|---|\n| 90 | 85 frames | 3.5 |\n| 124 | 119 frames | 5.0 |\n| 175 | 170 frames | 7.1 |\n| 243 | 238 frames | 9.9 |\n| 294 | 289 frames | 12.0 |\n| 362 | 357 frames | 14.9 |\n\n### Writing the prompt\nA loop has no beginning and no end, so describe motion that is **already going on and keeps one steady pace**. Leave out starts, arrivals, countdowns, \"then\" and \"finally\". Keep one continuous shot. The camera has to come round too: locked off, a gentle sway, a full orbit, or travelling along with something at its own speed. Not a push-in.\n\n### LoRAs\nClick **Add Lora** on the Power Lora Loader. With none added, it changes nothing. Leave its *clip* unconnected.\n\n### The video file\nThe loop is saved as a **ProRes .mov** in 10-bit 4:2:2, made for editing. It is big (about 60 MB for 5 seconds at 768x1344), and most browsers and phones can't play it, so the preview on **Save Video** has sound but no picture.\n\nFor a small file that plays anywhere, change two nodes:\n- **Create Video:** *bit_depth* and *chroma_subsampling* to **auto**, *codec* to **none**.\n- **Save Video:** *format* to **mp4**.\n\n### Leave these alone\n- **method** stays on *circular*.\n- Both outputs of **darkshark's H3 Circular Time Encoder** go to the sampler side, and the result goes through **darkshark's H3 Circular Time Decoder**, not the ordinary VAE decode.\n- **last_frame** stays unconnected. A loop has no last frame.\n- **er_sde** is the sampler here on purpose. With an opening picture, *res_multistep* gave a bright flash at the join on one H3 build (Singularity). In a single test the standard model did not flash with either.\n"
    ],
    "title": "Read me"
   },
@@ -31,7 +31,7 @@
    "type": "MarkdownNote",
    "pos": [
     -560,
-    910
+    1250
    ],
    "size": [
     500,
@@ -90,50 +90,71 @@
   },
   {
    "id": 4,
-   "type": "LoraLoaderModelOnly",
+   "type": "Power Lora Loader (rgthree)",
    "pos": [
     20,
-    200
+    610
    ],
    "size": [
     440,
-    90
+    120
    ],
    "flags": {},
    "order": 3,
-   "mode": 4,
+   "mode": 0,
    "inputs": [
     {
+     "dir": 3,
      "name": "model",
      "type": "MODEL",
      "link": 1
+    },
+    {
+     "dir": 3,
+     "name": "clip",
+     "type": "CLIP",
+     "link": null
     }
    ],
    "outputs": [
     {
+     "dir": 4,
      "name": "MODEL",
+     "shape": 3,
      "type": "MODEL",
      "links": [
       2
      ]
+    },
+    {
+     "dir": 4,
+     "name": "CLIP",
+     "shape": 3,
+     "type": "CLIP",
+     "links": null
     }
    ],
    "properties": {
-    "Node name for S&R": "LoraLoaderModelOnly",
-    "cnr_id": "comfy-core"
+    "cnr_id": "rgthree-comfy",
+    "Show Strengths": "Single Strength",
+    "Match": ""
    },
    "widgets_values": [
-    "",
-    1.0
+    {},
+    {
+     "type": "PowerLoraLoaderHeaderWidget"
+    },
+    {},
+    ""
    ],
-   "title": "LoRA (off; pick one, then Ctrl+B)"
+   "title": "LoRAs"
   },
   {
    "id": 5,
    "type": "CLIPLoader",
    "pos": [
     20,
-    340
+    200
    ],
    "size": [
     440,
@@ -174,7 +195,7 @@
    "type": "VAELoader",
    "pos": [
     20,
-    510
+    370
    ],
    "size": [
     440,
@@ -215,7 +236,7 @@
    "type": "VAELoader",
    "pos": [
     20,
-    630
+    490
    ],
    "size": [
     440,
@@ -420,7 +441,8 @@
     "in step"
    ],
    "color": "#432",
-   "bgcolor": "#653"
+   "bgcolor": "#653",
+   "title": "darkshark's H3 Circular Time Encoder"
   },
   {
    "id": 11,
@@ -636,7 +658,7 @@
     250
    ],
    "size": [
-    300,
+    340,
     110
    ],
    "flags": {},
@@ -682,7 +704,8 @@
     1
    ],
    "color": "#432",
-   "bgcolor": "#653"
+   "bgcolor": "#653",
+   "title": "darkshark's H3 Circular Time Decoder"
   },
   {
    "id": 17,
@@ -693,7 +716,7 @@
    ],
    "size": [
     300,
-    150
+    200
    ],
    "flags": {},
    "order": 16,
@@ -724,7 +747,11 @@
     "cnr_id": "comfy-core"
    },
    "widgets_values": [
-    24.0
+    24.0,
+    10,
+    "sRGB",
+    "422",
+    "prores"
    ]
   },
   {
@@ -761,8 +788,8 @@
    },
    "widgets_values": [
     "loops/h3_circular_i2v",
-    "auto",
-    "auto"
+    "mov",
+    "prores"
    ]
   },
   {
@@ -1105,7 +1132,7 @@
     0,
     -20,
     480,
-    740
+    930
    ],
    "color": "#3f789e",
    "font_size": 24,

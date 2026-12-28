@@ -1,9 +1,9 @@
 """MiniMax H3 one-pass loops for ComfyUI: a clip generated on a ring of time, so it has no first or last frame.
 
-  MiniMax H3 Loop Time    (MiniMaxH3LoopTime)
+  darkshark's H3 Circular Time Encoder  (MiniMaxH3LoopTime)
       model + AV latent -> the model with its time axis closed into a ring, and the latent cut
       to a whole number of the VAE's 17-frame chunks (17n frames, not 17n+5).
-  MiniMax H3 Loop Decode  (MiniMaxH3LoopDecode)
+  darkshark's H3 Circular Time Decoder  (MiniMaxH3LoopDecode)
       the sampled latent -> frames and sound, decoded around the ring.
 
 The long version, with pictures and measurements, is docs/how-it-works.md:
@@ -140,8 +140,8 @@ def _av_streams(latent, who):
 def loop_latent(latent):
     """The AV latent cut to whole chunks: (latent, chunks)."""
     if latent.get("noise_mask") is not None:
-        raise ValueError("MiniMax H3 Loop Time does not take a masked latent: a loop has no head or tail to hold")
-    video, audio = _av_streams(latent, "MiniMax H3 Loop Time")
+        raise ValueError("darkshark's H3 Circular Time Encoder does not take a masked latent: a loop has no head or tail to hold")
+    video, audio = _av_streams(latent, "darkshark's H3 Circular Time Encoder")
     chunks = video.shape[2] // CHUNK_TOKENS
     if chunks < MIN_CHUNKS:
         raise ValueError(f"a one-pass loop needs at least {MIN_CHUNKS * CHUNK_FRAMES} frames, "
@@ -191,7 +191,7 @@ class LoopTime:
         finally:
             self.layout = self.tables = None
         if not self.used:
-            raise RuntimeError("MiniMax H3 Loop Time: this ComfyUI's H3 model no longer reads rope_freqs, so the "
+            raise RuntimeError("darkshark's H3 Circular Time Encoder: this ComfyUI's H3 model no longer reads rope_freqs, so the "
                                "clip would not loop. The node needs updating for this version.")
         return out
 
@@ -199,7 +199,7 @@ class LoopTime:
         """(row index, position on the ring, that ring's origin, ring span) of every row that goes round."""
         latent_t, audio_t = layout.signature[1], layout.signature[4]
         if latent_t % CHUNK_TOKENS:
-            raise ValueError("MiniMax H3 Loop Time: the sampled latent is not the loop's own. Wire this node's "
+            raise ValueError("darkshark's H3 Circular Time Encoder: the sampled latent is not the loop's own. Wire this node's "
                              "latent output into the sampler, not the conditioning node's.")
         span = ring_span(latent_t // CHUNK_TOKENS)
         time = layout.position_ids[:, 0]
@@ -221,7 +221,7 @@ class LoopTime:
                 first_lap = place < span - 1e-6
                 index, place = index[first_lap], place[first_lap]
             elif float(place.max()) >= span - 1e-6:
-                raise ValueError("MiniMax H3 Loop Time: a guide frame sits past the end of the loop. A loop has no "
+                raise ValueError("darkshark's H3 Circular Time Encoder: a guide frame sits past the end of the loop. A loop has no "
                                  "last frame: leave last_frame empty.")
             rows.append(index)
             places.append(place)
@@ -278,7 +278,7 @@ def loop_model(model, method, references="in step"):
         raise ValueError(f"unknown reference timing {references!r}; one of {', '.join(REFERENCES)}")
     dm = model.get_model_object("diffusion_model")
     if not isinstance(dm, MiniMaxH3Model) or not hasattr(dm, "rope_freqs"):
-        raise ValueError("MiniMax H3 Loop Time needs a MiniMax H3 video model")
+        raise ValueError("darkshark's H3 Circular Time Encoder needs a MiniMax H3 video model")
     m = model.clone()
     ring = LoopTime(dm, method, references)
     m.add_object_patch("diffusion_model.rope_freqs", ring.rope_freqs)
@@ -350,7 +350,7 @@ class MiniMaxH3LoopTime:
     FUNCTION = "apply"
     CATEGORY = "video/minimax"
     DESCRIPTION = ("Close MiniMax H3's time axis into a ring, so one render loops with no start or end. Wire both "
-                   "outputs into the sampler and decode with MiniMax H3 Loop Decode.")
+                   "outputs into the sampler and decode with darkshark's H3 Circular Time Decoder.")
 
     def apply(self, model, latent, method, references="in step"):
         looped, chunks = loop_latent(latent)
@@ -363,7 +363,7 @@ class MiniMaxH3LoopDecode:
     @classmethod
     def INPUT_TYPES(cls):
         return {"required": {
-            "samples": ("LATENT", {"tooltip": "The sampled latent of a MiniMax H3 Loop Time run."}),
+            "samples": ("LATENT", {"tooltip": "The sampled latent of a darkshark's H3 Circular Time Encoder run."}),
             "vae": ("VAE", {"tooltip": "The H3 video VAE."}),
             "audio_vae": ("VAE", {"tooltip": "The H3 audio VAE."}),
             "plays": ("INT", {"default": 1, "min": 1, "max": 16,
@@ -377,9 +377,9 @@ class MiniMaxH3LoopDecode:
     DESCRIPTION = "Decode a one-pass H3 loop around its wrap, picture and sound."
 
     def decode(self, samples, vae, audio_vae, plays):
-        video, audio = _av_streams(samples, "MiniMax H3 Loop Decode")
+        video, audio = _av_streams(samples, "darkshark's H3 Circular Time Decoder")
         if video.shape[2] % CHUNK_TOKENS:
-            raise ValueError("MiniMax H3 Loop Decode expects the latent of a MiniMax H3 Loop Time run "
+            raise ValueError("darkshark's H3 Circular Time Decoder expects the latent of a darkshark's H3 Circular Time Encoder run "
                              f"(a multiple of {CHUNK_TOKENS} video tokens), got {video.shape[2]}")
         images = decode_ring_frames(vae, video)
         sound = decode_ring_audio(audio_vae, audio, images.shape[0])
@@ -394,6 +394,6 @@ NODE_CLASS_MAPPINGS = {
     "MiniMaxH3LoopDecode": MiniMaxH3LoopDecode,
 }
 NODE_DISPLAY_NAME_MAPPINGS = {
-    "MiniMaxH3LoopTime": "MiniMax H3 Loop Time",
-    "MiniMaxH3LoopDecode": "MiniMax H3 Loop Decode",
+    "MiniMaxH3LoopTime": "darkshark's H3 Circular Time Encoder",
+    "MiniMaxH3LoopDecode": "darkshark's H3 Circular Time Decoder",
 }
