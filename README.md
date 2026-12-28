@@ -24,7 +24,7 @@ All of these were made with the *circular* method. Each one is a single lap of 1
 <img src="docs/loops/prancing-greyhound.avif" width="32%" alt="Prancing Italian greyhound, a looping video" title="Prancing Italian greyhound">
 </p>
 
-Some were made with the original H3 and some with community versions of it (Singularity and PRISM DMAD), in 8 to 20 steps. All but one were then upscaled. They are shown smaller here, and without their sound.
+Some were made with the original H3 and some with community versions of it (Singularity and PRISM DMAD), in 8 to 20 steps.
 
 ## How it works
 
