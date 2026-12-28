@@ -1,6 +1,6 @@
 # Circular loops for MiniMax H3
 
-Two ComfyUI nodes that make a video which is **already a loop**, picture and sound. Time runs in a circle, so the last frame leads straight into the first. It takes one render: no crossfade, no second pass, no training and no extra steps.
+Two ComfyUI nodes that make a video's timeline into a looped circle instead of a linear timeline. One encoder, one decoder. 
 
 | | Stock H3 | Circular time |
 |---|---|---|
